@@ -1,0 +1,133 @@
+# Cluster Big Data local pentru proiectul TBD (P4 - Reddit Top 2.5M)
+#
+#   HDFS  : 1 NameNode + 2 DataNode-uri (replicare 2)     -> stocare distribuită (O2)
+#   Hive  : HiveServer2 + metastore Derby, execuție Tez    -> SQL on Hadoop (O2, O3-A)
+#   Spark : 1 master + 2 workeri (standalone)              -> ETL (O1) și MLlib (O3-B)
+#
+# Pornire:  docker compose up -d --build      (sau: make up)
+# Memorie: tot clusterul e dimensionat pentru Docker Desktop cu 8 GB (recomandat: 10 GB).
+# Interfețe web:
+#   HDFS NameNode  http://localhost:9870
+#   Spark Master   http://localhost:8080      (job-ul curent: http://localhost:4040)
+#   HiveServer2    http://localhost:10002
+name: tbd-reddit
+
+x-hadoop: &hadoop
+  image: apache/hadoop:3.4.1
+  platform: linux/amd64          # imaginea oficială e doar amd64 (pe Apple Silicon rulează prin Rosetta)
+  env_file: ./docker/hadoop.env
+  restart: unless-stopped
+
+x-spark: &spark
+  image: tbd-reddit-spark:3.5.6   # construită o singură dată de serviciul spark-master
+  pull_policy: never
+  restart: unless-stopped
+  volumes:
+    - ./:/opt/project            # codul și folderul results/ sunt partajate cu mașina gazdă
+  environment:
+    SPARK_NO_DAEMONIZE: "true"
+    PYTHONPATH: /opt/project/lib      # modulele comune (common.py, plot_style.py)
+    MALLOC_ARENA_MAX: "2"             # limitează memoria nativă a JVM-ului (altfel executorii depășesc RAM-ul)
+    SPARK_DAEMON_MEMORY: 512m         # heap-ul proceselor master/worker (implicit 1g, folosesc mult mai puțin)
+
+services:
+  namenode:
+    <<: *hadoop
+    hostname: namenode
+    container_name: namenode
+    command: ["hdfs", "namenode"]
+    environment:
+      ENSURE_NAMENODE_DIR: /data/dfs/name      # formatează HDFS doar la prima pornire
+      HDFS_NAMENODE_OPTS: "-Xmx512m"
+    ports:
+      - "9870:9870"
+    volumes:
+      - namenode:/data
+      - ./:/opt/project:ro                     # de aici se încarcă datele brute în HDFS
+    healthcheck:
+      test: ["CMD-SHELL", "hdfs dfsadmin -safemode get | grep -q OFF"]
+      interval: 15s
+      timeout: 30s
+      retries: 20
+      start_period: 20s
+
+  datanode1:
+    <<: *hadoop
+    hostname: datanode1
+    container_name: datanode1
+    command: ["hdfs", "datanode"]
+    environment:
+      HDFS_DATANODE_OPTS: "-Xmx384m"
+    volumes:
+      - datanode1:/data
+    depends_on: [namenode]
+
+  datanode2:
+    <<: *hadoop
+    hostname: datanode2
+    container_name: datanode2
+    command: ["hdfs", "datanode"]
+    environment:
+      HDFS_DATANODE_OPTS: "-Xmx384m"
+    volumes:
+      - datanode2:/data
+    depends_on: [namenode]
+
+  hive:
+    image: apache/hive:4.0.1
+    hostname: hive
+    container_name: hive
+    user: root                                 # ca să poată scrie metastore-ul în volumul persistent
+    restart: unless-stopped
+    environment:
+      SERVICE_NAME: hiveserver2
+      LANG: C.UTF-8                            # diacriticele din fișierele .sql sunt citite corect
+      # Metastore Derby salvat în volum, ca tabelele să supraviețuiască repornirii containerului
+      SERVICE_OPTS: >-
+        -Xmx1g
+        -Djavax.jdo.option.ConnectionURL=jdbc:derby:;databaseName=/opt/hive/data/metastore_db;create=true
+    ports:
+      - "10000:10000"                          # JDBC (beeline)
+      - "10002:10002"                          # interfața web HiveServer2
+    volumes:
+      - hive:/opt/hive/data
+      - ./:/opt/project:ro
+    depends_on:
+      namenode:
+        condition: service_healthy
+
+  spark-master:
+    <<: *spark
+    build: ./docker/spark
+    pull_policy: build
+    hostname: spark-master
+    container_name: spark-master
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master", "--host", "spark-master"]
+    ports:
+      - "8080:8080"                            # interfața web a masterului
+      - "4040:4040"                            # interfața web a aplicației (driver-ul rulează aici)
+    depends_on:
+      namenode:
+        condition: service_healthy
+
+  spark-worker-1:
+    <<: *spark
+    hostname: spark-worker-1
+    container_name: spark-worker-1
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker",
+              "spark://spark-master:7077", "--cores", "2", "--memory", "2g"]
+    depends_on: [spark-master]
+
+  spark-worker-2:
+    <<: *spark
+    hostname: spark-worker-2
+    container_name: spark-worker-2
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker",
+              "spark://spark-master:7077", "--cores", "2", "--memory", "2g"]
+    depends_on: [spark-master]
+
+volumes:
+  namenode:
+  datanode1:
+  datanode2:
+  hive:

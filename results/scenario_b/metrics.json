@@ -1,0 +1,243 @@
+{
+  "rows_train": 1812375,
+  "rows_test": 453722,
+  "positive_rate_train": 0.2441,
+  "sample_fraction": 1.0,
+  "regparam_validation_auc": {
+    "0.001": 0.6478,
+    "0.01": 0.6476,
+    "0.1": 0.646
+  },
+  "best_regparam": 0.001,
+  "vocabulary_size": 10000,
+  "top_domains_used": [
+    "imgur.com",
+    "self",
+    "youtube.com",
+    "reddit.com",
+    "flickr.com",
+    "tumblr.com",
+    "blogspot.com",
+    "minus.com",
+    "deviantart.com",
+    "soundcloud.com",
+    "quickmeme.com",
+    "wordpress.com",
+    "qkme.me",
+    "twitter.com",
+    "amazon.com",
+    "nytimes.com",
+    "google.com",
+    "vimeo.com",
+    "wikipedia.org",
+    "bbc.co.uk",
+    "guardian.co.uk",
+    "deviantart.net",
+    "fbcdn.net",
+    "wikimedia.org",
+    "huffingtonpost.com",
+    "bandcamp.com",
+    "yahoo.com",
+    "go.com",
+    "steampowered.com",
+    "facebook.com"
+  ],
+  "models": [
+    {
+      "model": "baseline (clasa majoritară)",
+      "auc_roc": 0.5,
+      "auc_pr": 0.2438,
+      "accuracy": 0.7562,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "model": "LR metadate",
+      "auc_roc": 0.6305,
+      "auc_pr": 0.3399,
+      "accuracy": 0.5929,
+      "precision": 0.3211,
+      "recall": 0.6009,
+      "f1": 0.4186,
+      "train_seconds": 20.6
+    },
+    {
+      "model": "LR titlu (TF-IDF)",
+      "auc_roc": 0.5819,
+      "auc_pr": 0.3005,
+      "accuracy": 0.5665,
+      "precision": 0.2901,
+      "recall": 0.5375,
+      "f1": 0.3768,
+      "train_seconds": 19.0
+    },
+    {
+      "model": "LR complet",
+      "auc_roc": 0.6487,
+      "auc_pr": 0.3549,
+      "accuracy": 0.6026,
+      "precision": 0.3318,
+      "recall": 0.621,
+      "f1": 0.4325,
+      "train_seconds": 23.6
+    },
+    {
+      "model": "Random Forest (metadate)",
+      "auc_roc": 0.6353,
+      "auc_pr": 0.3441,
+      "accuracy": 0.5933,
+      "precision": 0.323,
+      "recall": 0.6098,
+      "f1": 0.4223,
+      "train_seconds": 125.9
+    }
+  ],
+  "words_most_positive": [
+    [
+      "congratulations",
+      0.840320179746056
+    ],
+    [
+      "daft",
+      0.7267392517094642
+    ],
+    [
+      "upvote",
+      0.7079518334932468
+    ],
+    [
+      "meanwhile",
+      0.6669655599457486
+    ],
+    [
+      "4chan",
+      0.651797950804769
+    ],
+    [
+      "scumbag",
+      0.6136024136656373
+    ],
+    [
+      "sums",
+      0.5538604766800654
+    ],
+    [
+      "cosplay",
+      0.5229533557798738
+    ],
+    [
+      "gif",
+      0.5002321525772356
+    ],
+    [
+      "announcement",
+      0.478277160839309
+    ],
+    [
+      "printed",
+      0.4759164752119474
+    ],
+    [
+      "snowden",
+      0.47164339782670417
+    ],
+    [
+      "gifs",
+      0.47005433974993616
+    ],
+    [
+      "infographic",
+      0.437602464121262
+    ],
+    [
+      "nsa",
+      0.42288143089426156
+    ]
+  ],
+  "words_most_negative": [
+    [
+      "recommendations",
+      -1.2618368091176855
+    ],
+    [
+      "question",
+      -0.9076119218914617
+    ],
+    [
+      "lf",
+      -0.6638401488848188
+    ],
+    [
+      "1024x683",
+      -0.6632013518265027
+    ],
+    [
+      "suggestions",
+      -0.6191145877121781
+    ],
+    [
+      "noob",
+      -0.5927738682795962
+    ],
+    [
+      "questions",
+      -0.5792472590219095
+    ],
+    [
+      "mins",
+      -0.5760020622189718
+    ],
+    [
+      "1024",
+      -0.5757352429225103
+    ],
+    [
+      "whats",
+      -0.5337225049465029
+    ],
+    [
+      "request",
+      -0.5183423777633702
+    ],
+    [
+      "opinions",
+      -0.5056931264106644
+    ],
+    [
+      "anybody",
+      -0.4853866931322189
+    ],
+    [
+      "review",
+      -0.466986702290111
+    ],
+    [
+      "help",
+      -0.46433184474533695
+    ]
+  ],
+  "rf_feature_importance": {
+    "an": 0.2218,
+    "lună": 0.0327,
+    "ora (UTC)": 0.0422,
+    "ziua săptămânii": 0.0128,
+    "lungime titlu (caractere)": 0.0352,
+    "cuvinte în titlu": 0.0393,
+    "lungime text": 0.1245,
+    "postare text (self)": 0.0983,
+    "NSFW": 0.0033,
+    "titlu-întrebare": 0.0425,
+    "titlu cu cifre": 0.0047,
+    "sursa (domeniu)": 0.3426
+  },
+  "seconds": {
+    "features": 52.0,
+    "tuning": 63.9,
+    "lr_meta": 20.6,
+    "lr_text": 19.0,
+    "lr_all": 23.6,
+    "rf_meta": 125.9
+  },
+  "total_seconds": 324.0
+}

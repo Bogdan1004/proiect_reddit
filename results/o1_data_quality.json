@@ -1,0 +1,31 @@
+{
+  "rows_read": 2266098,
+  "source_files": 2497,
+  "corrupt_csv_row": 1,
+  "invalid_id": 0,
+  "timestamp_missing_or_out_of_range": 0,
+  "score_or_comments_missing": 0,
+  "title_empty": 0,
+  "boolean_flags_missing": 1,
+  "rows_valid": 2266097,
+  "duplicates_removed": 0,
+  "rows_final": 2266097,
+  "rows_per_year": {
+    "2006": 63,
+    "2007": 135,
+    "2008": 4665,
+    "2009": 16764,
+    "2010": 41983,
+    "2011": 207266,
+    "2012": 869846,
+    "2013": 1125375
+  },
+  "posts_per_subreddit": {
+    "min": 17,
+    "avg": 907.5,
+    "max": 1000
+  },
+  "subreddits_in_manifest": 2500,
+  "subreddits_without_posts": 3,
+  "seconds": 76.8
+}

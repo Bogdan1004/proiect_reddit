@@ -1,0 +1,55 @@
+{
+  "share_posts_2012_2013_pct": 88.0,
+  "median_score_2008_vs_2013": [
+    16,
+    49
+  ],
+  "peak_posting_hour_utc": 17,
+  "quietest_posting_hour_utc": 9,
+  "best_slot": {
+    "day": "Mi",
+    "hour_utc": 12,
+    "avg_rank_pct": 0.5106
+  },
+  "worst_slot": {
+    "day": "Sâ",
+    "hour_utc": 6,
+    "avg_rank_pct": 0.4507
+  },
+  "median_score_link_vs_self": [
+    59,
+    18
+  ],
+  "comments_per_point_link_vs_self": [
+    0.168,
+    0.715
+  ],
+  "top3_sources_pct": {
+    "imgur.com": 34.18,
+    "self": 28.24,
+    "youtube.com": 8.34
+  },
+  "pct_top25_statement_vs_question": [
+    25.6,
+    17.7
+  ],
+  "spearman_subscribers_vs_median_score": 0.719,
+  "most_discussion_subreddits": [
+    "Pokemongiveaway",
+    "DebateAChristian",
+    "DebateAnAtheist",
+    "DebateReligion",
+    "sharedota2"
+  ],
+  "most_content_subreddits": [
+    "SpideyMeme",
+    "lolcats",
+    "tumblr",
+    "eCards",
+    "CyanideandHappiness"
+  ],
+  "imgur_share_pct_2009_vs_2013": [
+    2.1,
+    37.1
+  ]
+}

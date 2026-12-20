@@ -1,0 +1,7 @@
+# Datele descărcate (1.3 GB) nu se versionează: se refac cu `make download`
+data/
+# Fișiere temporare
+*.part
+*.log
+__pycache__/
+.DS_Store

@@ -1,0 +1,4 @@
+*(1) Project [score#124]
++- *(1) Filter (isnotnull(is_self#130) AND is_self#130)
+   +- *(1) ColumnarToRow
+      +- FileScan parquet [score#124,is_self#130,year#140] Batched: true, DataFilters: [isnotnull(is_self#130), is_self#130], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:8020/data/reddit/curated/posts], PartitionFilters: [isnotnull(year#140), (year#140 = 2012)], PushedFilters: [IsNotNull(is_self), EqualTo(is_self,true)], ReadSchema: struct<score:int,is_self:boolean>

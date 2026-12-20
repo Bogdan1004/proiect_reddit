@@ -1,0 +1,29 @@
+{
+  "storage": {
+    "csv_raw": {
+      "files": 2499,
+      "logical_mb": 1334.4,
+      "physical_mb_with_replication": 2668.8
+    },
+    "parquet_curated": {
+      "files": 12,
+      "logical_mb": 697.8,
+      "physical_mb_with_replication": 1395.6
+    }
+  },
+  "compression_ratio": 1.91,
+  "query_seconds": {
+    "full_scan_avg_score_by_year": {
+      "csv_raw": 7.64,
+      "parquet_curated": 0.32
+    },
+    "selective_2012_self_posts": {
+      "csv_raw": 6.17,
+      "parquet_curated": 0.21
+    }
+  },
+  "speedup": {
+    "full_scan_avg_score_by_year": 23.9,
+    "selective_2012_self_posts": 29.4
+  }
+}
